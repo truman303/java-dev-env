@@ -1,0 +1,51 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/java
+{
+	"name": "Java SE 21 (1Z0-830 study)",
+	"image": "mcr.microsoft.com/devcontainers/java:1-21-bookworm",
+
+	"features": {
+		"ghcr.io/devcontainers/features/java:1": {
+			"version": "21",
+			"jdkDistro": "ms",
+			"installMaven": "true",
+			"installGradle": "true"
+		},
+		"ghcr.io/devcontainers/features/github-cli:1": {}
+	},
+
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"vscjava.vscode-java-pack",
+				"redhat.java",
+				"vscjava.vscode-java-debug",
+				"vscjava.vscode-java-test",
+				"vscjava.vscode-maven",
+				"vscjava.vscode-gradle",
+				"vscjava.vscode-java-dependency",
+				"shengchen.vscode-checkstyle"
+			],
+			"settings": {
+				"java.configuration.runtimes": [
+					{
+						"name": "JavaSE-21",
+						"path": "/usr/local/sdkman/candidates/java/current",
+						"default": true
+					}
+				],
+				"java.compile.nullAnalysis.mode": "automatic",
+				"java.completion.importOrder": ["java", "javax", "org", "com"],
+				"editor.formatOnSave": true
+			}
+		}
+	},
+
+	"postCreateCommand": "java -version && mvn -v && gradle -v"
+
+	// Uncomment to forward a port (e.g. if you later experiment with Spring Boot):
+	// "forwardPorts": [8080]
+
+	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
+	// "remoteUser": "root"
+}
