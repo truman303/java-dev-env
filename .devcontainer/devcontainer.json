@@ -1,8 +1,10 @@
 // For format details, see https://aka.ms/devcontainer.json. For config options, see the
-// README at: https://github.com/devcontainers/templates/tree/main/src/java
+// README at: https://github.com/devcontainers/templates/tree/main/src/java-postgres
 {
-	"name": "Java SE 21 (1Z0-830 study)",
-	"image": "mcr.microsoft.com/devcontainers/java:1-21-bookworm",
+	"name": "Java SE 21 + PostgreSQL (1Z0-830 study)",
+	"dockerComposeFile": "docker-compose.yml",
+	"service": "app",
+	"workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
 
 	"features": {
 		"ghcr.io/devcontainers/features/java:1": {
@@ -41,10 +43,10 @@
 		}
 	},
 
-	"postCreateCommand": "java -version && mvn -v && gradle -v"
+	// Forward Postgres so you can connect from the host (e.g. from DBeaver/psql on Windows).
+	"forwardPorts": [5432],
 
-	// Uncomment to forward a port (e.g. if you later experiment with Spring Boot):
-	// "forwardPorts": [8080]
+	"postCreateCommand": "java -version && mvn -v && gradle -v"
 
 	// Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
 	// "remoteUser": "root"
