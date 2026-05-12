@@ -3,12 +3,25 @@
  */
 package org.example;
 
+import java.util.function.Consumer;
+
 public class App {
     public String getGreeting() {
+
+        doSomething(System.out::println);
+
         return "Hello World!";
     }
 
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+        var thing = "jyjfytdghgrh";
+
+        System.out.println(new App().getGreeting() + thing);
+
     }
+
+    private void doSomething(Consumer<String> consumer) {
+        consumer.accept("Doing something " + System.currentTimeMillis());
+    }
+
 }
