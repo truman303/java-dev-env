@@ -3,24 +3,591 @@
  */
 package org.example;
 
+import java.time.DayOfWeek;
+import java.time.Duration;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.Month;
+import java.time.format.DateTimeFormatter;
+import java.time.temporal.TemporalAdjusters;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.function.Consumer;
+import java.util.stream.Collectors;
 
 public class App {
-    public String getGreeting() {
 
+    public String doAllAndGetGreeting() {
         doSomething(System.out::println);
+        doSomeVariableStuff();
+        if (false) {
+            doSomeDateStuff();
+            doSomeMathStuff();
+            doSomeCollectionsStuff();
+            doSomeStreamStuff();
+            doSomeLoopingStuff();
+            doSomeRecordStuff();
+            doSomePatternMatchingStuff();
+            doSomeExceptionStuff();
+            doSomeFunctionalStuff();
+        }
 
         return "Hello World!";
     }
 
-    public static void main(String[] args) {
-        var thing = "jyjfytdghgrh";
+    private void doSomeFunctionalStuff() {
 
-        System.out.println(new App().getGreeting() + thing);
+        System.out.println("--------------------------------");
+        System.out.println("Doing some functional stuff");
+
+        interface Predicate<T> {
+            boolean test(T t);
+        }
+
+        Predicate<String> isEmpty = (String t) -> t == null || t.isEmpty();
+        System.out.println("Is empty: " + isEmpty.test("Hello World!"));
+        System.out.println("Is empty: " + isEmpty.test(""));
+
+        // TODO: Uncomment this line to see the NullPointerException
+        System.out.println("Is empty: " + isEmpty.test(null));
 
     }
 
+    private void doSomeExceptionStuff() {
+
+        System.out.println("--------------------------------");
+        System.out.println("Doing some exception stuff");
+
+        try {
+            throw new Exception("This is a test exception");
+        } catch (Exception e) {
+            System.out.println("Exception: " + e.getMessage());
+        }
+    }
+
+    private void doSomePatternMatchingStuff() {
+
+        System.out.println("--------------------------------");
+        System.out.println("Doing some pattern matching stuff");
+
+        Object obj = "Hello World!";
+        if (obj instanceof String str) {
+            System.out.println("obj is a string: " + str);
+        } else {
+            System.out.println("obj is not a string");
+        }
+
+        record Cup(double d) {
+        }
+
+        float f = 34.567f;
+
+        // Cup myCup = new Cup(34.567f);
+        Cup myCup = new Cup(f);
+
+        if (myCup instanceof Cup(double d))
+            System.out.println("Cup contains double: " + d);
+        // if (myCup instanceof Cup(float f))
+        // System.out.println("Cup contains float: " + f);
+        // if (myCup instanceof Cup(int i))
+        // System.out.println("Cup contains int: " + i);
+
+    }
+
+    private void doSomeRecordStuff() {
+
+        System.out.println("--------------------------------");
+        System.out.println("Doing some record stuff");
+
+        var adAddress = new ActiveDirectoryAddress("john.doe@example.com");
+        System.out.println("Full address: " + adAddress.getFullAddress());
+        System.out.println("Domain: " + adAddress.getDomain());
+        System.out.println("Username: " + adAddress.getUsername());
+
+        ActiveDirectoryAddress adAddress2 = new ActiveDirectoryAddress("john.doe@example.com");
+        ActiveDirectoryAddress adAddress3 = new ActiveDirectoryAddress("john.doe@example.com");
+
+        if (adAddress2.equals(adAddress3)) {
+            System.out.println("adAddress2 and adAddress3 are equal");
+        } else {
+            System.out.println("adAddress2 and adAddress3 are not equal");
+        }
+
+        if (adAddress2.toString().equals(adAddress3.toString())) {
+            System.out.println("adAddress2 and adAddress3 are equal");
+        } else {
+            System.out.println("adAddress2 and adAddress3 are not equal");
+        }
+
+        if (adAddress2.hashCode() == adAddress3.hashCode()) {
+            System.out.println("adAddress2 and adAddress3 are equal");
+        } else {
+            System.out.println("adAddress2 and adAddress3 are not equal");
+        }
+
+        var jhgjhg = Integer.toHexString(adAddress2.hashCode());
+        System.out.println("jhgjhg: " + jhgjhg);
+
+        if (Integer.toHexString(adAddress2.hashCode()) == Integer.toHexString(adAddress3.hashCode())) {
+            System.out.println("adAddress2 and adAddress3 are equal");
+        } else {
+            System.out.println("adAddress2 and adAddress3 are not equal");
+        }
+    }
+
+    private void doSomeLoopingStuff() {
+
+        System.out.println("--------------------------------");
+        System.out.println("Doing some looping stuff");
+
+        // Test: Looping through an array
+
+        int[] myArray = { 1, -2, 3, -4, 5, -6, 7, -8, 9, -10 };
+        for (int i = 0; i < myArray.length; i++) {
+            System.out.println("myArray[" + i + "]: " + myArray[i]);
+        }
+
+        // Test: Equality of arrays
+
+        Integer[] myIntegerArray = { 1, -2, 3, -4, 5, -6, 7, -8, 9, -10 };
+        Integer[] myIntegerArray2 = { 1, -2, 3, -4, 5, -6, 7, -8, 9, -10 };
+
+        if (myIntegerArray.equals(myIntegerArray2)) {
+            System.out.println("myIntegerArray and myIntegerArray2 are equal");
+        } else {
+            System.out.println("myIntegerArray and myIntegerArray2 are not equal");
+        }
+
+        // Test: Looping through a string
+
+        String movie = "The Dark Knight";
+        for (char c : movie.toCharArray()) {
+            System.out.println("Character: " + c);
+        }
+
+        int i = 0;
+        for (;;) {
+            System.out.println("i: " + i);
+            i++;
+            if (i > 10) {
+                break;
+            }
+        }
+
+    }
+
+    private void doSomeVariableStuff() {
+
+        System.out.println("--------------------------------");
+        System.out.println("Doing some variable stuff");
+
+        // Primitive types
+        char c = 'a';
+        int i = 10;
+        double d = 10.0d;
+        float f = 10.0f;
+        short sh = 10;
+        long l = 10L;
+        byte b = 10;
+        boolean bo = true;
+        System.out.printf("Primitive types: c: %s, i: %d, d: %f, f: %f, sh: %d, l: %d, b: %d, bo: %b%n", c, i, d, f, sh,
+                l, b, bo);
+
+        // Wrapper without autoboxing
+        String stw = String.valueOf("Hello World!");
+        Integer iw = Integer.valueOf(10);
+        Double dw = Double.valueOf(10.0);
+        Float fw = Float.valueOf(10.0f);
+        Short shw = Short.valueOf((short) 10);
+        Long lw = Long.valueOf(10L);
+        Byte bw = Byte.valueOf((byte) 10);
+        Boolean bbw = Boolean.valueOf(true);
+        System.out.printf(
+                "Wrapper without autoboxing: stw: %s, iw: %d, dw: %f, fw: %f, shw: %d, lw: %d, bw: %d, bbw: %b%n",
+                stw, iw, dw, fw, shw, lw, bw, bbw);
+
+        // Wrapper with autoboxing
+        String sw = "Hello World!";
+        Integer iw2 = 10;
+        Double dw2 = 10.0;
+        Float fw2 = 10.0f;
+        Short shw2 = (short) 10;
+        Long lw2 = 10L;
+        Byte bw2 = (byte) 10;
+        Boolean bbw2 = true;
+        System.out.printf(
+                "Wrapper with autoboxing: sw: %s, iw2: %d, dw2: %f, fw2: %f, shw2: %d, lw2: %d, bw2: %d, bbw2: %b%n",
+                sw, iw2, dw2, fw2, shw2, lw2, bw2, bbw2);
+
+        // convert char to int
+        int i2 = c;
+        System.out.println("i2: " + i2 + " and c: " + c);
+
+        int myInt = 10;
+        Character myCharacterA = 'a';
+        Character myCharacterValueOfA = Character.valueOf('a');
+        Character myCharacterValueOf97 = Character.valueOf((char) 97);
+        Character myCharacterValueOf0 = Character.valueOf((char) 0);
+        Character myCharacterValueOf1 = Character.valueOf('\u0001');
+
+        System.out.println("myInt: " + myInt);
+        System.out.println("myCharacterA: " + myCharacterA);
+        System.out.println("myCharacterValueOfA: " + myCharacterValueOfA);
+        System.out.println("myCharacterValueOf97: " + myCharacterValueOf97);
+        System.out.println("myCharacterValueOf0: " + myCharacterValueOf0);
+        System.out.println("myCharacterValueOf1: " + myCharacterValueOf1);
+
+        char myNullChar = '\u0000';
+        System.out.println("myNullChar: " + myNullChar);
+
+        String myString = String.valueOf(myNullChar);
+        System.out.println("myString: " + myString);
+
+        char myDefaultChar;
+
+        // System.out.println("myDefaultChar: " + myDefaultChar); // compile error
+
+        // IO.print("myDefaultChar: " + myDefaultChar);
+
+        // String myDefaultString = String.valueOf(myDefaultChar);
+
+        // System.out.println("My char4: " + (myChar4 == myChar5));
+        // System.out.println("My char5: " + myChar5);
+
+        // System.out.println(myChar4);
+
+    }
+
+    private void doSomeStreamStuff() {
+
+        System.out.println("--------------------------------");
+        System.out.println("Doing some stream stuff");
+
+        List<String> myList = new ArrayList<>();
+        myList.add("Hello");
+        myList.add("World");
+        myList.add("Java");
+        myList.add("Collections");
+        myList.add("List");
+        myList.add("ArrayList");
+        myList.add("LinkedList");
+        myList.add("Vector");
+        myList.add("Stack");
+        System.out.println("My ArrayList: " + myList);
+
+        System.out.println("-------");
+        System.out.println("Printing the list");
+        myList.stream().forEach(System.out::println);
+
+        System.out.println("-------");
+        System.out.println("Filtering the list");
+        myList.stream().filter(s -> s.length() > 5).forEach(System.out::println);
+
+        System.out.println("-------");
+        System.out.println("Mapping the list");
+        myList.stream().map(String::toUpperCase).forEach(System.out::println);
+
+        System.out.println("-------");
+        System.out.println("Sorting the list");
+        myList.stream().sorted().forEach(System.out::println);
+
+        System.out.println("-------");
+        System.out.println("Reversing the list");
+        myList.stream().sorted(Comparator.reverseOrder()).forEach(System.out::println);
+
+        System.out.println("-------");
+        System.out.println("Limiting the list");
+        myList.stream().limit(3).forEach(System.out::println);
+
+        System.out.println("-------");
+        System.out.println("Skipping the list");
+        myList.stream().skip(3).forEach(System.out::println);
+
+        System.out.println("-------");
+        System.out.println("Distinct the list");
+
+        class Person {
+            private String name;
+            private Sex gender;
+
+            enum Sex {
+                MALE,
+                FEMALE
+            }
+
+            public Person(String name, Sex gender) {
+                this.name = name;
+                this.gender = gender;
+            }
+
+            public String getName() {
+                return name;
+            }
+
+            public Sex getGender() {
+                return gender;
+            }
+        }
+
+        var people = new ArrayList<Person>();
+        people.add(new Person("John", Person.Sex.MALE));
+        people.add(new Person("Jane", Person.Sex.FEMALE));
+        people.add(new Person("Jim", Person.Sex.MALE));
+        people.add(new Person("Jill", Person.Sex.FEMALE));
+        people.add(new Person("Jack", Person.Sex.MALE));
+        people.add(new Person("Jill", Person.Sex.FEMALE));
+
+        List<String> namesOfMaleMembersCollect = people
+                .stream()
+                .filter(p -> p.getGender() == Person.Sex.MALE)
+                .map(p -> p.getName())
+                .collect(Collectors.toList());
+
+        System.out.println("Names of male members: " + namesOfMaleMembersCollect);
+
+        for (Person.Sex sex : Person.Sex.values()) {
+            System.out.println("Sex: " + sex);
+        }
+
+        if (people.get(3).equals(people.get(5))) {
+            System.out.printf("%s and %s are equal%n", people.get(3).getName(),
+                    people.get(5).getName());
+        } else {
+            System.out.printf("%s and %s are not equal%n", people.get(3).getName(),
+                    people.get(5).getName());
+        }
+
+        Person max1 = new Person("Max", Person.Sex.MALE);
+        Person max2 = new Person("Max", Person.Sex.MALE);
+
+        // Test: Equality of objects with the same name and gender
+        if (max1.equals(max2)) {
+            System.out.printf("%s and %s are equal%n", max1.getName(), max2.getName());
+        } else {
+            System.out.printf("%s and %s are not equal%n", max1.getName(), max2.getName());
+        }
+
+        // Test: Equality of objects with the same identity
+
+        if (max1.equals(max1)) {
+            System.out.printf("%s and %s are equal%n", max1.getName(), max1.getName());
+        } else {
+            System.out.printf("%s and %s are not equal%n", max1.getName(), max1.getName());
+        }
+
+    }
+
+    private void doSomeCollectionsStuff() {
+        System.out.println("--------------------------------");
+        System.out.println("Doing some collections stuff");
+
+        // Lists
+
+        List<String> myList = new ArrayList<>();
+        myList.add("Hello");
+        myList.add("World");
+        myList.add("Java");
+        myList.add("Collections");
+        myList.add("List");
+        myList.add("ArrayList");
+        myList.add("LinkedList");
+        myList.add("Vector");
+        myList.add("Stack");
+        System.out.println("My ArrayList: " + myList);
+
+        List<String> myList2 = new LinkedList<>();
+        myList2.add("Hello");
+        myList2.add("World");
+        myList2.add("Java");
+        myList2.add("Collections");
+        myList2.add("List");
+        myList2.add("ArrayList");
+        myList2.add("LinkedList");
+        myList2.add("Vector");
+        myList2.add("Stack");
+        myList2.set(0, "Hello2");
+        System.out.println("My LinkedList: " + myList2);
+
+        // Sets
+
+        Set<String> mySet = new HashSet<>();
+        mySet.add("Hello");
+        mySet.add("World");
+        mySet.add("Java");
+        mySet.add("Collections");
+        mySet.add("List");
+        mySet.add("ArrayList");
+        mySet.add("LinkedList");
+        mySet.add("Vector");
+        mySet.add("Stack");
+        System.out.println("My HashSet: " + mySet);
+
+        Set<String> mySet2 = new LinkedHashSet<>();
+        mySet2.add("Hello");
+        mySet2.add("World");
+        mySet2.add("Java");
+        mySet2.add("Collections");
+        mySet2.add("List");
+        mySet2.add("ArrayList");
+        mySet2.add("LinkedList");
+        mySet2.add("Vector");
+        mySet2.add("Stack");
+        System.out.println("My LinkedHashSet: " + mySet2);
+
+        Set<String> mySet3 = new TreeSet<>();
+        mySet3.add("Hello");
+        mySet3.add("World");
+        mySet3.add("Java");
+        mySet3.add("Collections");
+        mySet3.add("List");
+        System.out.println("My TreeSet: " + mySet3);
+
+        // Maps
+
+        Map<String, String> myMap2 = new HashMap<>();
+        myMap2.put("Hello", "World");
+        myMap2.put("Java", "Collections");
+        myMap2.put("List", "ArrayList");
+        myMap2.put("LinkedList", "Vector");
+        myMap2.put("Stack", "Queue");
+        System.out.println("My HashMap: " + myMap2);
+
+        Map<String, String> myMap3 = new LinkedHashMap<>();
+        myMap3.put("Hello", "World");
+        myMap3.put("Java", "Collections");
+        myMap3.put("List", "ArrayList");
+        myMap3.put("LinkedList", "Vector");
+        myMap3.put("Stack", "Queue");
+        System.out.println("My LinkedHashMap: " + myMap3);
+
+        Map<String, String> myMap4 = new TreeMap<>();
+        myMap4.put("Hello", "World");
+        myMap4.put("Java", "Collections");
+        myMap4.put("List", "ArrayList");
+        myMap4.put("LinkedList", "Vector");
+        myMap4.put("Stack", "Queue");
+        System.out.println("My TreeMap: " + myMap4);
+
+    }
+
+    private void doSomeDateStuff() {
+
+        logDateTime();
+        getFridayFollowing16May2026();
+
+        var myDate = LocalDate.of(2026, Month.MAY, 10);
+        // System.out.println("My date: " + myDate);
+        System.out.format("My date: %s%n", myDate);
+
+        // var duration = Duration.between(myDate, LocalDate.now());
+        // System.out.println("The duration between my date and today is: " + duration);
+
+        var duration2 = Duration.ofDays(100);
+        System.out.println("The duration of 1 day is: " + duration2);
+
+        var duration3 = Duration.ofHours(1);
+        System.out.println("The duration of 1 hour is: " + duration3);
+
+        var duration4 = Duration.ofMinutes(1);
+        System.out.println("The duration of 1 minute is: " + duration4);
+
+        // tl
+        // System.out.println("Today: " + LocalDate.now());
+    }
+
+    private void doSomeMathStuff() {
+
+        System.out.println("--------------------------------");
+        System.out.println("Doing some math stuff");
+
+        var result = Math.pow(2, 3);
+        System.out.println("The result of 2 to the power of 3 is: " + result);
+
+        var result2 = Math.E;
+        System.out.println("The value of e is: " + result2);
+
+        var result3 = Math.PI;
+        System.out.println("The value of pi is: " + result3);
+
+        var result4 = Math.sqrt(16);
+        System.out.println("The square root of 16 is: " + result4);
+
+        var result5 = Math.ceil(1.5);
+        System.out.println("The ceiling of 1.5 is: " + result5);
+
+        var result6 = Math.floor(1.5);
+        System.out.println("The floor of 1.5 is: " + result6);
+
+        var result7 = Math.round(1.5);
+        System.out.println("The round of 1.5 is: " + result7);
+
+        var result8 = Math.max(1, 2);
+        System.out.println("The max of 1 and 2 is: " + result8);
+
+        var result9 = Math.min(1, 2);
+        System.out.println("The min of 1 and 2 is: " + result9);
+
+        var result10 = Math.random();
+        System.out.println("The random number is: " + result10);
+
+        var result11 = Math.sin(Math.PI / 2);
+        System.out.println("The sine of pi/2 is: " + result11);
+
+        var result12 = Math.cos(Math.PI / 2);
+        System.out.println("The cosine of pi/2 is: " + result12);
+
+        var result13 = Math.tan(Math.PI / 4);
+        System.out.println("The tangent of pi/4 is: " + result13);
+
+        var result14 = Math.asin(1);
+        System.out.println("The arcsine of 1 is: " + result14);
+
+    }
+
+    private void getFridayFollowing16May2026() {
+
+        System.out.println("--------------------------------");
+        System.out.println("Getting the Friday following 16 May 2026");
+
+        LocalDate date2 = LocalDate.of(2026, Month.MAY, 16);
+        LocalDate nextFriday = date2.with(TemporalAdjusters.next(DayOfWeek.FRIDAY));
+
+        System.out.println("Friday following 16 May 2026: " + nextFriday);
+    }
+
+    private void logDateTime() {
+
+        System.out.println("--------------------------------");
+        System.out.println("Logging the date and time");
+
+        LocalDate date = LocalDate.now();
+        LocalTime time = LocalTime.now();
+        LocalDateTime dateTime = LocalDateTime.now();
+        System.out.println("Date: " + date);
+        System.out.println("Time: " + time.format(DateTimeFormatter.ofPattern("HH:mm:ss")));
+        System.out.println("DateTime: " + dateTime);
+    }
+
+    public static void main(String[] args) {
+        var thing = "jyjfytdghgrh";
+        System.out.println(new App().doAllAndGetGreeting() + thing);
+    }
+
     private void doSomething(Consumer<String> consumer) {
+
+        System.out.println("--------------------------------");
+        System.out.println("Doing something");
         consumer.accept("Doing something " + System.currentTimeMillis());
     }
 
